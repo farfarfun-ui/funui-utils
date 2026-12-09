@@ -552,14 +552,21 @@ export const handleTree = (
   const nodeIds: Record<string, any> = {};
   const tree: any[] = [];
 
+  const resolveParentId = (raw: any) => {
+    if (raw && typeof raw === "object") {
+      return raw[config.id] ?? raw.pk ?? raw.id;
+    }
+    return raw;
+  };
+
   for (const d of data) {
-    const pId = d[config.parentId];
+    const pId = resolveParentId(d[config.parentId]);
     if (childrenListMap[pId] == null) childrenListMap[pId] = [];
     nodeIds[d[config.id]] = d;
     childrenListMap[pId].push(d);
   }
   for (const d of data) {
-    const pId = d[config.parentId];
+    const pId = resolveParentId(d[config.parentId]);
     if (nodeIds[pId] == null) tree.push(d);
   }
   const adaptToChildrenList = (o: any) => {
