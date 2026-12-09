@@ -47,7 +47,8 @@
         "types": "./dist/alias.d.cts",
         "default": "./dist/alias.cjs"
       }
-    }
+    },
+    "./package.json": "./package.json"
   },
   "files": [
     "dist",
