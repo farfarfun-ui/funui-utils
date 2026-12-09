@@ -1,6 +1,6 @@
 {
   "name": "@farfarfun-ui/utils",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": false,
   "type": "module",
   "description": "Utility library and Vue 3 composables for farfarfun-ui (MIT fork/successor of @pureadmin/utils 2.6.4)",
