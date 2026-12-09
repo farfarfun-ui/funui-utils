@@ -49,6 +49,7 @@ const { isDark } = useDark();
 | **数学与时间** (`math-date.ts`) | 金额分元转换、防精度丢失四则运算、字节格式化与日期处理 | `centsToDollars`、`dollarsToCents`、`priceToThousands`、`priceUppercase`、`addition`、`subtraction`、`multiplication`、`divisionOperation`、`formatBytes`、`dateFormat`、`getCurrentDate`、`getTime` |
 | **对象、数组与树** (`object-array-tree.ts`) | 深拷贝、深比较、空值清洗、数组工具与树结构转换 | `cloneDeep`、`deepEqual`、`isEqual`、`cleanObject`、`delObjectProperty`、`getKeyList`、`intersection`、`shuffleArray`、`handleTree`、`buildHierarchyTree`、`deleteChildren`、`extractPathList`、`getNodeByUniqueId`、`appendFieldByUniqueId` |
 | **浏览器与 DOM** (`browser.ts`) | 防抖节流、DOM class、颜色计算、坐标纠偏、文件下载、Storage 封装、SVG 解析与 UUID | `delay`、`debounce`、`throttle`、`hasClass`、`addClass`、`removeClass`、`toggleClass`、`hexToRgb`、`rgbToHex`、`darken`、`lighten`、`downloadByData`、`downloadByBase64`、`downloadByUrl`、`storageLocal`、`storageSession`、`copyTextToClipboard`、`getSvgInfo`、`getQueryMap`、`deviceDetection`、`buildUUID` |
+| **网络与剪贴板** (`network.ts`) | 异步剪贴板（含弹窗焦点陷阱降级）、`Content-Disposition` 文件名解析、自动重连心跳 `WebSocketClient` | `copyText`、`parseContentDispositionFilename`、`WebSocketClient` |
 | **Vue 3 Composables** (`hooks.ts`) | 组件安装包装、暗黑模式、ECharts 自适应、ResizeObserver、拖拽、水印、滚动与外链加载 | `withInstall`、`withNoopInstall`、`withInstallFunction`、`useDark`、`useECharts`、`useResizeObserver`、`useDraggable`、`useWatermark`、`useScrollTo`、`useCopyToClipboard`、`useLoader`、`useGlobal`、`useAttrs` |
 
 ## 常用场景示例

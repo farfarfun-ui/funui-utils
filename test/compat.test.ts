@@ -250,4 +250,26 @@ describe("@farfarfun-ui/utils full parity contract", () => {
     expect(info.height).toBe(24);
     expect(info.body).toContain("path");
   });
+
+  it("parses Content-Disposition filenames (RFC 5987 & quoted)", () => {
+    expect(
+      utils.parseContentDispositionFilename(
+        "attachment; filename*=UTF-8''%E6%B5%8B%E8%AF%95.xlsx"
+      )
+    ).toBe("测试.xlsx");
+    expect(
+      utils.parseContentDispositionFilename('attachment; filename="report.csv"')
+    ).toBe("report.csv");
+    expect(utils.parseContentDispositionFilename(null)).toBeNull();
+  });
+
+  it("exports copyText and WebSocketClient", () => {
+    expect(typeof utils.copyText).toBe("function");
+    const client = new utils.WebSocketClient("wss://example.com/ws", {
+      query: { token: "abc" },
+      autoConnect: false
+    });
+    expect(client.url).toBe("wss://example.com/ws?token=abc");
+    client.close();
+  });
 });
