@@ -24,18 +24,29 @@
     "registry": "https://farfarfun-cn-hangzhou.devops.aliyuncs.com/packages/api/protocol/npm/funnpm/",
     "access": "restricted"
   },
-  "main": "dist/cjs.js",
+  "main": "dist/index.cjs",
   "module": "dist/index.mjs",
-  "types": "dist/index.d.mts",
+  "types": "dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.mts",
-      "import": "./dist/index.mjs",
-      "require": "./dist/cjs.js"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.mjs"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     },
     "./alias": {
-      "types": "./dist/alias.d.mts",
-      "import": "./dist/alias.mjs"
+      "import": {
+        "types": "./dist/alias.d.ts",
+        "default": "./dist/alias.mjs"
+      },
+      "require": {
+        "types": "./dist/alias.d.cts",
+        "default": "./dist/alias.cjs"
+      }
     }
   },
   "files": [
@@ -50,8 +61,9 @@
   },
   "packageManager": "pnpm@12.26.0",
   "scripts": {
-    "build": "node scripts/build.mjs",
-    "test": "vitest run",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest run -c test/vitest.config.ts",
     "typecheck": "tsc --noEmit",
     "prepack": "pnpm run build"
   },
@@ -64,8 +76,10 @@
     }
   },
   "devDependencies": {
+    "@types/node": "^22.0.0",
     "echarts": "^6.1.0",
     "jsdom": "^26.0.0",
+    "tsup": "^8.5.0",
     "typescript": "^5.9.3",
     "vitest": "^3.2.4",
     "vue": "^3.5.13"
